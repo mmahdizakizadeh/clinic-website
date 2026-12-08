@@ -36,6 +36,7 @@
   --color-border: #dce8ed;
   --color-border-strong: #c7dbe4;
   --color-accent: #b8d8e5;
+  --color-active: #ffd700;
   --color-deep: #183b50;
   --color-overlay: rgba(20, 48, 65, 0.72);
   --font-body: "FreeSansLocal", Tahoma, sans-serif;
@@ -119,10 +120,12 @@ a:focus-visible {
   background: var(--color-primary);
   color: #fff;
 }
+
 .container {
   width: min(calc(100% - 48px), var(--container-width));
   margin-inline: auto;
 }
+
 .section-space {
   padding-block: var(--section-space);
 }
@@ -1121,6 +1124,7 @@ a:focus-visible {
   background: #123247;
   color: #fff;
 }
+
 .footer-main {
   display: flex;
   align-items: center;
@@ -1128,17 +1132,29 @@ a:focus-visible {
   padding-block: 30px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
+
 .footer-brand .brand-copy strong {
   color: #fff;
 }
+
 .footer-brand .brand-copy small {
   color: rgba(255, 255, 255, 0.5);
 }
+
+.footer-brand {
+  transition: transform var(--transition-slow);
+}
+
+.footer-brand:hover {
+  transform: scale(1.05);
+}
+
 .footer-main > p {
   margin: 0;
   color: rgba(255, 255, 255, 0.53);
   font-size: 0.76rem;
 }
+
 .back-top {
   display: inline-flex;
   align-items: center;
@@ -1146,7 +1162,19 @@ a:focus-visible {
   margin-right: auto;
   color: #c4e2ee;
   font-size: 0.76rem;
+  transition:
+    transform var(--transition-slow),
+    color var(--transition-fast);
 }
+
+.back-top:active {
+  color: var(--color-active);
+}
+
+.back-top:hover {
+  transform: scale(1.12);
+}
+
 .back-top span {
   display: grid;
   place-items: center;
@@ -1156,9 +1184,11 @@ a:focus-visible {
   border-radius: 50%;
   transition: background var(--transition-fast);
 }
+
 .back-top:hover span {
-  background: rgba(255, 255, 255, 0.12);
+  background: #ffffff1f;
 }
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
